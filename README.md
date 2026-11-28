@@ -2,6 +2,8 @@
 
 London Median Housing Affordability Dataset for DataHub
 
+The data is updated annually (the job checks monthly) by a scheduled GitHub Actions job.
+
 ## Data
 
 Data was downloaded from https://www.gov.uk/government/statistics/house-price-indexes-for-england-and-wales-quarterly-data-2016-to-present
