@@ -56,5 +56,11 @@
       }
     }
   ],
-  "title": "London home affordability"
+  "title": "London home affordability",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }

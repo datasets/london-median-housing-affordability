@@ -2,7 +2,7 @@
 
 London Median Housing Affordability Dataset for DataHub
 
-The data is updated annually (the job checks monthly) by a scheduled GitHub Actions job.
+The data is updated annually (the job checks monthly; the latest release, in March 2026, added 2025, and the next is due March 2027) by a scheduled GitHub Actions job.
 
 ## Data
 
