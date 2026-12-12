@@ -1,3 +1,5 @@
+import json
+import os
 import datetime
 
 from dataflows import Flow, load, dump_to_path, PackageWrapper, ResourceWrapper, printer, unpivot
@@ -6,7 +8,9 @@ from dataflows import Flow, load, dump_to_path, PackageWrapper, ResourceWrapper,
 
 def set_format_home_price_ratio(package: PackageWrapper):
     package.pkg.descriptor['name'] = 'home-affordability'
-    package.pkg.descriptor['title'] = 'London home affordability'
+    # Page title, description and charts live in scripts/page.json
+    with open(os.path.join(os.path.dirname(__file__), 'page.json')) as f:
+        package.pkg.descriptor.update(json.load(f))
     # Change path and name for the resource:
     package.pkg.descriptor['resources'][0]['path'] = 'data/london-home-price-index.csv'
     package.pkg.descriptor['resources'][0]['name'] = 'london-home-index'

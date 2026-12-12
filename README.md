@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/london-median-housing-affordability"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-London Median Housing Affordability Dataset for DataHub
+A typical London home costs 11 times a typical Londoner's yearly earnings, down from almost 14 in 2021 but up from 7 in 2002. The ratio of median house price to median earnings for every London borough, London and the English regions each year since 2002, from the ONS via the London Datastore.
 
 The data is updated annually (the job checks monthly; the latest release, in March 2026, added 2025, and the next is due March 2027) by a scheduled GitHub Actions job.
 

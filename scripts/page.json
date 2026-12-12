@@ -1,0 +1,147 @@
+{
+  "title": "London House Prices Compared with Earnings",
+  "description": "A typical London home costs 11 times a typical Londoner's yearly earnings, down from almost 14 in 2021 but up from 7 in 2002. The ratio of median house price to median earnings for every London borough, London and the English regions each year since 2002, from the ONS via the London Datastore.",
+  "views": [
+    {
+      "name": "london-vs-england",
+      "title": "London homes cost 11 years' earnings, down from almost 14 in 2021",
+      "description": "Median house price divided by the median yearly earnings of people who live in the area.",
+      "resources": [
+        "london-home-index"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": {
+              "field": "Area",
+              "oneOf": [
+                "London",
+                "England"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.Value)",
+            "as": "ratio"
+          },
+          {
+            "filter": "isValid(datum.ratio) && isFinite(datum.ratio)"
+          },
+          {
+            "calculate": "toNumber(datum.Year)",
+            "as": "year"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line"
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "ratio",
+                "type": "quantitative",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "title": "House price to earnings ratio"
+                }
+              },
+              "color": {
+                "field": "Area",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "London",
+                    "England"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              },
+              "tooltip": [
+                {
+                  "field": "Area",
+                  "type": "nominal",
+                  "title": "Area"
+                },
+                {
+                  "field": "year",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "ratio",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "Price to earnings ratio"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.year == 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -10
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "ratio",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "Area"
+              },
+              "color": {
+                "field": "Area",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "London",
+                    "England"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
