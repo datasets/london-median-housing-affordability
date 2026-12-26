@@ -1,17 +1,20 @@
 {
-  "upkeep": {
-    "mode": "living",
-    "refresh": "annual",
-    "workflow": ".github/workflows/actions.yml"
-  },
-  "bytes": 38504,
-  "count_of_rows": 1080,
-  "hash": "020ef3431cdf138d7c4560990384a672",
+  "bytes": 37970,
+  "count_of_rows": 1032,
+  "description": "In 2025 a typical London home cost 11 times a typical Londoner's yearly full-time earnings, down from almost 14 in 2021 but up from 7 in 2002. The ratio of median house price to median earnings for every London borough, London and the English regions each year since 2002, from the ONS via the London Datastore.",
+  "hash": "3b5cf724de8463d7944ed3b956d4e3eb",
+  "licenses": [
+    {
+      "name": "PDDL-1.0",
+      "path": "https://opendatacommons.org/licenses/pddl/1-0/",
+      "title": "Public Domain Dedication and License v1.0"
+    }
+  ],
   "name": "home-affordability",
   "profile": "data-package",
   "resources": [
     {
-      "bytes": 38504,
+      "bytes": 37970,
       "dialect": {
         "caseSensitiveHeader": false,
         "delimiter": ",",
@@ -23,7 +26,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "f8a1f8f3174fdc12a90b1eea2a884c14",
+      "hash": "e71aa1d274d00048deb3b26890aedd10",
       "name": "london-home-index",
       "path": "data/london-home-price-index.csv",
       "profile": "tabular-data-resource",
@@ -61,20 +64,137 @@
       }
     }
   ],
+  "sources": [
+    {
+      "path": "https://data.london.gov.uk/download/ratio-house-prices-earnings-borough/122ea18a-cb44-466e-a314-e0c62a32529e/ratio-house-price-earnings-residence-based.xls",
+      "title": "London Datastore, ratio of house prices to residence-based earnings by borough"
+    },
+    {
+      "path": "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/ratioofhousepricetoresidencebasedearningslowerquartileandmedian",
+      "title": "Office for National Statistics, ratio of house price to residence-based earnings"
+    }
+  ],
   "title": "London House Prices Compared with Earnings",
-  "description": "A typical London home costs 11 times a typical Londoner's yearly earnings, down from almost 14 in 2021 but up from 7 in 2002. The ratio of median house price to median earnings for every London borough, London and the English regions each year since 2002, from the ONS via the London Datastore.",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/actions.yml"
+  },
   "views": [
     {
+      "description": "Median house price divided by the median yearly full-time earnings of people who live in the area. Prices from 2013 on come from a different source than earlier ones.",
       "name": "london-vs-england",
-      "title": "London homes cost 11 years' earnings, down from almost 14 in 2021",
-      "description": "Median house price divided by the median yearly earnings of people who live in the area.",
       "resources": [
         "london-home-index"
       ],
-      "specType": "vega-lite",
       "spec": {
-        "width": "container",
         "height": 340,
+        "layer": [
+          {
+            "encoding": {
+              "color": {
+                "field": "Area",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "London",
+                    "England"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "Area",
+                  "title": "Area",
+                  "type": "nominal"
+                },
+                {
+                  "field": "year",
+                  "format": "d",
+                  "title": "Year",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "ratio",
+                  "format": ".1f",
+                  "title": "Price to earnings ratio",
+                  "type": "quantitative"
+                }
+              ],
+              "x": {
+                "axis": {
+                  "format": "d",
+                  "grid": false,
+                  "tickCount": 8,
+                  "title": null
+                },
+                "field": "year",
+                "scale": {
+                  "zero": false
+                },
+                "type": "quantitative"
+              },
+              "y": {
+                "axis": {
+                  "title": "House price to earnings ratio"
+                },
+                "field": "ratio",
+                "scale": {
+                  "zero": true
+                },
+                "type": "quantitative"
+              }
+            },
+            "mark": {
+              "type": "line"
+            }
+          },
+          {
+            "encoding": {
+              "color": {
+                "field": "Area",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "London",
+                    "England"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "text": {
+                "field": "Area"
+              },
+              "x": {
+                "field": "year",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "ratio",
+                "type": "quantitative"
+              }
+            },
+            "mark": {
+              "align": "right",
+              "dy": -10,
+              "type": "text"
+            },
+            "transform": [
+              {
+                "filter": "datum.year == 2025"
+              }
+            ]
+          }
+        ],
         "transform": [
           {
             "filter": {
@@ -86,124 +206,21 @@
             }
           },
           {
-            "calculate": "toNumber(datum.Value)",
-            "as": "ratio"
+            "as": "ratio",
+            "calculate": "toNumber(datum.Value)"
           },
           {
             "filter": "isValid(datum.ratio) && isFinite(datum.ratio)"
           },
           {
-            "calculate": "toNumber(datum.Year)",
-            "as": "year"
+            "as": "year",
+            "calculate": "toNumber(datum.Year)"
           }
         ],
-        "layer": [
-          {
-            "mark": {
-              "type": "line"
-            },
-            "encoding": {
-              "x": {
-                "field": "year",
-                "type": "quantitative",
-                "axis": {
-                  "title": null,
-                  "format": "d",
-                  "tickCount": 8,
-                  "grid": false
-                },
-                "scale": {
-                  "zero": false
-                }
-              },
-              "y": {
-                "field": "ratio",
-                "type": "quantitative",
-                "scale": {
-                  "zero": true
-                },
-                "axis": {
-                  "title": "House price to earnings ratio"
-                }
-              },
-              "color": {
-                "field": "Area",
-                "type": "nominal",
-                "scale": {
-                  "domain": [
-                    "London",
-                    "England"
-                  ],
-                  "range": [
-                    "#111827",
-                    "#8b929d"
-                  ]
-                },
-                "legend": null
-              },
-              "tooltip": [
-                {
-                  "field": "Area",
-                  "type": "nominal",
-                  "title": "Area"
-                },
-                {
-                  "field": "year",
-                  "type": "quantitative",
-                  "format": "d",
-                  "title": "Year"
-                },
-                {
-                  "field": "ratio",
-                  "type": "quantitative",
-                  "format": ".1f",
-                  "title": "Price to earnings ratio"
-                }
-              ]
-            }
-          },
-          {
-            "transform": [
-              {
-                "filter": "datum.year == 2025"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "align": "right",
-              "dy": -10
-            },
-            "encoding": {
-              "x": {
-                "field": "year",
-                "type": "quantitative"
-              },
-              "y": {
-                "field": "ratio",
-                "type": "quantitative"
-              },
-              "text": {
-                "field": "Area"
-              },
-              "color": {
-                "field": "Area",
-                "type": "nominal",
-                "scale": {
-                  "domain": [
-                    "London",
-                    "England"
-                  ],
-                  "range": [
-                    "#111827",
-                    "#8b929d"
-                  ]
-                },
-                "legend": null
-              }
-            }
-          }
-        ]
-      }
+        "width": "container"
+      },
+      "specType": "vega-lite",
+      "title": "London homes cost 11 years' earnings in 2025, down from almost 14 in 2021"
     }
   ]
 }

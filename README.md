@@ -1,14 +1,16 @@
 <a className="gh-badge" href="https://datahub.io/core/london-median-housing-affordability"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-A typical London home costs 11 times a typical Londoner's yearly earnings, down from almost 14 in 2021 but up from 7 in 2002. The ratio of median house price to median earnings for every London borough, London and the English regions each year since 2002, from the ONS via the London Datastore.
+In 2025 a typical London home cost 11 times a typical Londoner's yearly full-time earnings, down from almost 14 in 2021 but up from 7 in 2002. The ratio of median house price to median earnings for every London borough, London and the English regions each year since 2002, from the ONS via the London Datastore.
 
 The data is updated annually (the job checks monthly; the latest release, in March 2026, added 2025, and the next is due March 2027) by a scheduled GitHub Actions job.
 
 ## Data
 
-Data was downloaded from https://www.gov.uk/government/statistics/house-price-indexes-for-england-and-wales-quarterly-data-2016-to-present
-and processed using scripts provided here.
+Source: [London Datastore, ratio of house prices to residence-based earnings](https://data.london.gov.uk/download/ratio-house-prices-earnings-borough/122ea18a-cb44-466e-a314-e0c62a32529e/ratio-house-price-earnings-residence-based.xls) (Excel file, sheet of median ratios), which takes its figures from the [Office for National Statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/ratioofhousepricetoresidencebasedearningslowerquartileandmedian).
 
+- Each ratio is the median house price in an area divided by the median yearly earnings of full-time workers who live there.
+- **Prices from 2013 on come from a different ONS source than earlier ones**, so be careful with changes across 2012 and 2013.
+- The City of London has too few sales or workers in most years; those cells are blank.
 
 ## Preparation
 
@@ -18,7 +20,7 @@ Process is recorded and automated in python script:
 python -m venv .venv
 source .venv/bin/activate
 pip install -r scripts/requirements.txt
-python scripts/process.py
+python scripts/home_affordability.py
 ```
 
 ## Automation
@@ -28,4 +30,4 @@ https://datahub.io/core/london-median-housing-affordability
 
 ## License
 
-This Data Package is made available under the Public Domain Dedication and License v1.0 whose full text can be found at: http://www.opendatacommons.org/licenses/pddl/1.0/
+This Data Package is made available under the Public Domain Dedication and License v1.0 whose full text can be found at: https://opendatacommons.org/licenses/pddl/1-0/. The London Datastore marks the source as Crown copyright.

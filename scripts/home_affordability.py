@@ -2,6 +2,7 @@ import json
 import os
 import datetime
 
+import requests
 from dataflows import Flow, load, dump_to_path, PackageWrapper, ResourceWrapper, printer, unpivot
 
 
@@ -95,8 +96,9 @@ def filter_row_house_price_ratio(rows):
     """
     for row in rows:
         # Check if 'New Code' exists and is not empty
-        if 'New Code' in row and row['New Code'] != '':
-            yield row
+        if row.get('New Code') and row.get('Area'):
+            # The source marks figures it cannot give as [x]
+            yield {key: None if value == '[x]' else value for key, value in row.items()}
 
 
 # Generate unpivot fields for years from 2002 up to current year + 5 years
@@ -129,13 +131,16 @@ extra_keys = [
 extra_value = {'name': 'Value', 'type': 'any'}
 
 def house_price_ratio(link):
+    session = requests.Session()
+    session.headers['User-Agent'] = 'datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)'
     Flow(
         load(link,
         format="xlsx",
         headers=[1, 1],
         fill_merged_cells=True,
         skip_rows=[2],
-        sheet=2),
+        sheet=2,
+        http_session=session),
         filter_row_house_price_ratio,
         set_format_home_price_ratio,
         unpivot(unpivot_fields, extra_keys, extra_value),
