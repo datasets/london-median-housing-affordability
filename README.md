@@ -32,4 +32,4 @@ https://datahub.io/core/london-median-housing-affordability
 
 ## License
 
-This Data Package is made available under the Public Domain Dedication and License v1.0 whose full text can be found at: https://opendatacommons.org/licenses/pddl/1-0/. The London Datastore marks the source as Crown copyright.
+The figures are Crown copyright, published by the Office for National Statistics under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Reuse them freely with credit to the ONS.
