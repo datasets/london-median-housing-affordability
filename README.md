@@ -10,6 +10,8 @@ Source: [London Datastore, ratio of house prices to residence-based earnings](ht
 
 - Each ratio is the median house price in an area divided by the median yearly earnings of full-time workers who live there.
 - **Prices from 2013 on come from a different ONS source than earlier ones**, so be careful with changes across 2012 and 2013.
+- **England in 2025 is corrected here to 7.64, the ONS figure.** The London Datastore file gives 8.31, which is the ONS's five-year average.
+- The ONS has since revised some earlier figures, mostly for 2024, that the London Datastore has not updated. For London as a whole the change is small (11.8 instead of 11.7 in 2024); for a few boroughs it is larger, such as Islington (14.5 instead of 13.2).
 - The City of London has too few sales or workers in most years; those cells are blank.
 
 ## Preparation

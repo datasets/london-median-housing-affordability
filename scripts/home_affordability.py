@@ -98,7 +98,12 @@ def filter_row_house_price_ratio(rows):
         # Check if 'New Code' exists and is not empty
         if row.get('New Code') and row.get('Area'):
             # The source marks figures it cannot give as [x]
-            yield {key: None if value == '[x]' else value for key, value in row.items()}
+            row = {key: None if value == '[x]' else value for key, value in row.items()}
+            # The London Datastore gives England's five-year average (8.31) as its 2025 figure; the ONS figure is 7.64
+            # (table 1c). Remove once the source is corrected; the check leaves any other value alone.
+            if row['New Code'] == 'E92000001' and str(row.get('2025')) == '8.31':
+                row['2025'] = 7.64
+            yield row
 
 
 # Generate unpivot fields for years from 2002 up to current year + 5 years

@@ -2,7 +2,7 @@
   "bytes": 37970,
   "count_of_rows": 1032,
   "description": "In 2025 a typical London home cost 11 times a typical Londoner's yearly full-time earnings, down from almost 14 in 2021 but up from 7 in 2002. The ratio of median house price to median earnings for every London borough, London and the English regions each year since 2002, from the ONS via the London Datastore.",
-  "hash": "3b5cf724de8463d7944ed3b956d4e3eb",
+  "hash": "77584c4896e6d958bfb202b0702d426b",
   "licenses": [
     {
       "name": "PDDL-1.0",
@@ -26,7 +26,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "e71aa1d274d00048deb3b26890aedd10",
+      "hash": "d5920481192b603d0f43cceca5b7c520",
       "name": "london-home-index",
       "path": "data/london-home-price-index.csv",
       "profile": "tabular-data-resource",
