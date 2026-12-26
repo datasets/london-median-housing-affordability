@@ -8,7 +8,7 @@ from dataflows import Flow, load, dump_to_path, PackageWrapper, ResourceWrapper,
 
 
 def set_format_home_price_ratio(package: PackageWrapper):
-    package.pkg.descriptor['name'] = 'home-affordability'
+    package.pkg.descriptor['name'] = 'london-median-housing-affordability'
     # Page title, description and charts live in scripts/page.json
     with open(os.path.join(os.path.dirname(__file__), 'page.json')) as f:
         package.pkg.descriptor.update(json.load(f))
